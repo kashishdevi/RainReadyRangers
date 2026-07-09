@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RainReady Rangers - Flood Preparedness Academy</title>
+    <meta name="description" content="A child-friendly climate preparedness companion with timed drills and emergency safety challenges designed for Karachi's monsoon flooding seasons.">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header Section -->
+        <header>
+            <div class="logo-section">
+                <span class="logo-icon">⛈️</span>
+                <h1>RainReady Rangers</h1>
+            </div>
+            <div id="ranger-status" class="status-badge" style="display: none;">Cadet Ranger</div>
+        </header>
+
+        <main>
+            
+            <!-- SCREEN 1: WELCOME & REGISTRATION -->
+            <section id="screen-welcome" class="screen active">
+                <div class="glass-card welcome-hero">
+                    <span style="font-size: 5rem;">🎒🛡️</span>
+                    <h2>Karachi Flood Preparedness Academy</h2>
+                    <p style="margin-bottom: 2rem;">Join the RainReady Rangers! Learn to navigate monsoons, run family safety drills, secure your home against flooding, and earn heroic Ranger Badges.</p>
+                    
+                    <div class="setup-form">
+                        <div class="form-group">
+                            <label for="input-ranger-name">Ranger Callsign (Your Name)</label>
+                            <input type="text" id="input-ranger-name" placeholder="Enter your hero name..." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="select-neighborhood">Karachi Neighborhood</label>
+                            <select id="select-neighborhood">
+                                <option value="Lyari">Lyari (River Border Area)</option>
+                                <option value="Clifton">Clifton (Coastal Flat Area)</option>
+                                <option value="DHA">DHA (Coastal Reclaimed Area)</option>
+                                <option value="Gulshan-e-Iqbal">Gulshan-e-Iqbal (Elevated Inland Area)</option>
+                                <option value="Orangi Town">Orangi Town (Hilly Slopes Area)</option>
+                                <option value="Malir">Malir (River Basin/Rural Area)</option>
+                            </select>
+                        </div>
+                        
+                        <button id="btn-enter-hq" class="btn">
+                            <span>🚀</span> Initialize Ranger System
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 2: RANGER HQ (DASHBOARD) -->
+            <section id="screen-hq" class="screen">
+                <div class="dashboard-grid">
+                    
+                    <!-- Left: Ranger Status & Active Mission -->
+                    <div class="status-card">
+                        
+                        <!-- Dynamic Alert Banner -->
+                        <div id="storm-alert" class="alert-banner">
+                            <span>⚠️</span> <span id="alert-text">ALERT: Storm system approaching. Check briefing below.</span>
+                        </div>
+
+                        <!-- Ranger Profile Card -->
+                        <div class="glass-card">
+                            <div class="ranger-card">
+                                <div class="ranger-avatar">🧑‍🚀</div>
+                                <div class="ranger-info">
+                                    <h3 id="ranger-name-display">Ranger Cadet</h3>
+                                    <p>District Guard: <strong id="neighborhood-display">Clifton</strong></p>
+                                </div>
+                            </div>
+                            
+                            <!-- Attributes / Metrics Section -->
+                            <div class="metrics-section" style="margin-top: 1.5rem;">
+                                <h4 style="font-family: var(--font-heading); margin-bottom: 0.5rem; color: var(--primary-teal);">Resilience Metrics</h4>
+                                
+                                <div class="metric-bar">
+                                    <div class="metric-header">
+                                        <span>Route Navigation</span>
+                                        <span id="metric-route-val">40%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div id="bar-route" class="progress-fill fill-route" style="width: 40%;"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="metric-bar">
+                                    <div class="metric-header">
+                                        <span>Emergency Supplies</span>
+                                        <span id="metric-supply-val">40%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div id="bar-supply" class="progress-fill fill-supply" style="width: 40%;"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="metric-bar">
+                                    <div class="metric-header">
+                                        <span>Electrical Shock Guard</span>
+                                        <span id="metric-power-val">30%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div id="bar-power" class="progress-fill fill-power" style="width: 30%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="metric-bar">
+                                    <div class="metric-header">
+                                        <span>School closure Readiness</span>
+                                        <span id="metric-school-val">50%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div id="bar-school" class="progress-fill fill-school" style="width: 50%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Mission Briefing Card -->
+                        <div class="glass-card briefing-card">
+                            <h3 id="hq-mission-title" style="font-family: var(--font-heading); color: #fff;">Operation Storm Shield</h3>
+                            <p id="hq-mission-desc" style="color: var(--text-secondary);">Risk Assessment loading...</p>
+                            
+                            <div class="neighborhood-stats">
+                                <div class="stat-row">
+                                    <span class="stat-label">Flooding Vulnerability:</span>
+                                    <span id="stat-vuln" class="stat-val severe">High</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">Neighborhood Terrain:</span>
+                                    <span id="stat-terrain" class="stat-val">Low-lying flat lands.</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">Primary Hazard:</span>
+                                    <span id="stat-hazard" class="stat-val">Nullah overflow & sea surge waterlogging.</span>
+                                </div>
+                            </div>
+
+                            <button id="btn-start-drill" class="btn btn-secondary">
+                                ⚡ Launch Safety Drill
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Badge Vault -->
+                    <div class="glass-card badges-panel">
+                        <h3 style="font-family: var(--font-heading); color: var(--primary-teal); border-bottom: 1px solid var(--border-glass); padding-bottom: 0.75rem;">Badge Vault</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Earn these badges by getting 100% correct answers in drills!</p>
+                        
+                        <div class="badges-container">
+                            <div id="vault-badge-route" class="badge-item locked">
+                                <span class="badge-icon">🧭</span>
+                                <span class="badge-title">Route Master</span>
+                                <div class="locked-tooltip"></div>
+                            </div>
+                            <div id="vault-badge-supply" class="badge-item locked">
+                                <span class="badge-icon">🎒</span>
+                                <span class="badge-title">Supply Scout</span>
+                                <div class="locked-tooltip"></div>
+                            </div>
+                            <div id="vault-badge-power" class="badge-item locked">
+                                <span class="badge-icon">⚡</span>
+                                <span class="badge-title">Power Protector</span>
+                                <div class="locked-tooltip"></div>
+                            </div>
+                            <div id="vault-badge-school" class="badge-item locked">
+                                <span class="badge-icon">🌧️</span>
+                                <span class="badge-title">Rain Ranger</span>
+                                <div class="locked-tooltip"></div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--border-glass);">
+                            <button id="btn-reset-ranger" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: transparent; border: 1px solid rgba(255,255,255,0.2); box-shadow: none;">
+                                Reset Callsign
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 3: ACTIVE DRILL COCKPIT -->
+            <section id="screen-drill" class="screen">
+                <div class="glass-card">
+                    <div class="drill-header">
+                        <div>
+                            <h2 id="drill-title-display" style="font-family: var(--font-heading); font-size: 2rem;">Drill 1: Supply Hunt</h2>
+                            <p id="drill-desc-display" style="color: var(--text-secondary); margin-top: 0.25rem;">Active mission tracking</p>
+                        </div>
+                        
+                        <!-- Visual Ring Timer -->
+                        <div id="timer-container" class="timer-ring-container">
+                            <svg class="timer-svg">
+                                <circle class="timer-circle-bg" cx="45" cy="45" r="40"></circle>
+                                <circle id="timer-fill" class="timer-circle-fill" cx="45" cy="45" r="40"></circle>
+                            </svg>
+                            <span id="timer-text-display" class="timer-text">60</span>
+                        </div>
+                    </div>
+
+                    <div class="drill-body">
+                        <!-- Instructions -->
+                        <div class="drill-prompt">
+                            <strong>Commander Task:</strong> <span id="task-prompt-text">Find your emergency backpack...</span>
+                        </div>
+
+                        <!-- Checkbox option quiz -->
+                        <div class="drill-question-box">
+                            <h4 id="drill-question-text" style="color: #fff; font-size: 1.1rem; margin-bottom: 0.5rem;">Safety Drill Verification:</h4>
+                            
+                            <div id="drill-options-list" style="display: flex; flex-direction: column; gap: 0.85rem;">
+                                <!-- Dynamic Options -->
+                            </div>
+                        </div>
+
+                        <!-- Explanatory Tip (Hidden initially) -->
+                        <div id="drill-tip-box" style="display: none; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success-emerald); border-radius: 12px; padding: 1rem; color: #d1fae5; font-size: 0.9rem;">
+                            <strong>⚡ Safety Fact:</strong> <span id="drill-tip-text">Always unplug major devices...</span>
+                        </div>
+
+                        <div style="text-align: right; margin-top: 1rem;">
+                            <button id="btn-submit-step" class="btn btn-success" disabled>
+                                Verify & Lock Answer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 4: REFLECTION & DEBRIEF ROOM -->
+            <section id="screen-reflection" class="screen">
+                <div class="glass-card reflection-results">
+                    <div>
+                        <span style="font-size: 4rem;">🎖️🎓</span>
+                        <h2 style="font-family: var(--font-heading); font-size: 2.5rem; color: #fff;">Reflection & Scoring Center</h2>
+                        <p style="color: var(--text-secondary);">Your preparedness drill has been evaluated by the Reflection Agent.</p>
+                    </div>
+
+                    <!-- radial progress score -->
+                    <div class="score-radial">
+                        <div class="score-radial-inner">
+                            <span id="reflection-score" class="number">85</span>
+                            <span class="label">Readiness</span>
+                        </div>
+                    </div>
+
+                    <!-- Commander's Report Card -->
+                    <div style="max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
+                        <p id="reflection-feedback" style="font-size: 1.1rem; font-weight: 500; font-style: italic; color: #e2e8f0;"></p>
+                        
+                        <div style="display: flex; gap: 1.5rem; text-align: left; margin: 1rem 0;">
+                            <div style="flex: 1; background: rgba(16, 185, 129, 0.05); border: 1px solid var(--success-emerald); padding: 1rem; border-radius: 12px;">
+                                <h5 style="color: var(--success-emerald); font-weight: bold; margin-bottom: 0.5rem;">Strengths Met:</h5>
+                                <ul id="reflection-strengths" style="padding-left: 1.2rem; font-size: 0.9rem; color: #e2e8f0;"></ul>
+                            </div>
+                            <div style="flex: 1; background: rgba(239, 68, 68, 0.05); border: 1px solid var(--danger-red); padding: 1rem; border-radius: 12px;">
+                                <h5 style="color: #f87171; font-weight: bold; margin-bottom: 0.5rem;">Areas to Review:</h5>
+                                <ul id="reflection-weaknesses" style="padding-left: 1.2rem; font-size: 0.9rem; color: #e2e8f0;"></ul>
+                            </div>
+                        </div>
+
+                        <!-- Badges Unlocked this Mission -->
+                        <div class="unlocked-badges-ribbon">
+                            <h4>Ranger Badges Awarded:</h4>
+                            <div id="unlocked-ribbon-container" class="ribbon-container">
+                                <!-- Dynamic Badges -->
+                            </div>
+                        </div>
+
+                        <!-- Next Steps Roadmap -->
+                        <div class="roadmap-card">
+                            <h4>Reflection Agent Action Plan:</h4>
+                            <p id="roadmap-desc">Prepare emergency evacuation routes next time.</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1rem;">
+                        <button id="btn-return-hq" class="btn">
+                            🔄 Return to Ranger HQ
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Frontend App Logic -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
